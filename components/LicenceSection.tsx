@@ -17,19 +17,12 @@ function LicenceCard({ p }: { p: LicenceProgram }) {
   const bodyId = `${p.id}-body`;
   return (
     <div className="expander" id={p.id} data-open={open}>
-      <div
+      <button
+        type="button"
         className="expander__header licence__header"
-        role="button"
-        tabIndex={0}
         aria-expanded={open}
         aria-controls={bodyId}
         onClick={() => setOpen((o) => !o)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setOpen((o) => !o);
-          }
-        }}
       >
         <span className="expander__lead" aria-hidden>
           <Key20Regular fontSize={22} />
@@ -44,7 +37,7 @@ function LicenceCard({ p }: { p: LicenceProgram }) {
         <span className="expander__chevron" aria-hidden>
           <ChevronDown20Regular fontSize={16} />
         </span>
-      </div>
+      </button>
 
       <div className="expander__body" id={bodyId} role="region" aria-label={p.title}>
         <div className="expander__inner" inert={!open}>
@@ -120,7 +113,7 @@ export function LicenceSection() {
   const list = licencePrograms.filter((p) => aud === "all" || p.audience === aud);
 
   return (
-    <section id="licences" style={{ scrollMarginTop: 64 }}>
+    <section id="licences">
       <h2 className="t-subtitle" style={{ margin: "40px 0 4px" }}>
         Legitimate ways to get a licence
       </h2>

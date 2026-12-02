@@ -8,7 +8,7 @@ export function HeroArt() {
     { rot: 60, g: "pA", o: 0.6, s: 0.96 },
   ];
   return (
-    <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden focusable="false">
+    <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden focusable="false" pointerEvents="none">
       <defs>
         <linearGradient id="pA" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#9fd8ff" />

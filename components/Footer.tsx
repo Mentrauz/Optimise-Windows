@@ -3,7 +3,7 @@ const links = [
   { label: "Portfolio", href: "https://portfolio-mentrauzs-projects.vercel.app/" },
   { label: "X", href: "https://x.com/mentrauz" },
   { label: "GitHub", href: "https://github.com/Mentrauz" },
-  { label: "Source", href: "https://github.com/Mentrauz/Optimise-Windows" },
+  { label: "Source code", href: "https://github.com/Mentrauz/Optimise-Windows" },
 ];
 
 export function Footer() {

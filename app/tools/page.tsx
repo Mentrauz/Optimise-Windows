@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Optional tools",
-  description: "The safe parts of O&O ShutUp10++ and Chris Titus Tech's Windows Utility, how to use ViVeTool to unlock new features early, how to use the FMHY link index safely, official Windows and Office downloads, and every legitimate way to get a licence.",
+  description: "The safe parts of O&O ShutUp10++ and Chris Titus Tech’s Windows Utility, how to use ViVeTool to unlock new features early, how to use the FMHY link index safely, official Windows and Office downloads, and every legitimate way to get a licence.",
 };
 
 const tints: Record<string, string> = { shutup10: "#5C2E91", winutil: "#0063B1", vivetool: "#5D5A58", fmhy: "#C239B3" };
@@ -17,7 +17,7 @@ export default function ToolsPage() {
   return (
     <div className="page">
       <div className="page-header">
-        <span className="page-header__icon" style={{ background: "#4f6bed" }}>
+        <span className="page-header__icon" style={{ background: "var(--tint-tools)" }}>
           <CategoryIcon icon="tools" size={26} />
         </span>
         <div>
@@ -70,7 +70,7 @@ export default function ToolsPage() {
                   href={l.url}
                   {...(l.url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 >
-                  {l.label} ›
+                  {l.label} <span aria-hidden>›</span>
                 </a>
               ))}
             </div>
@@ -78,7 +78,7 @@ export default function ToolsPage() {
         ))}
       </div>
 
-      <section id="windows-iso" style={{ scrollMarginTop: 64 }}>
+      <section id="windows-iso">
         <h2 className="t-subtitle" style={{ margin: "40px 0 4px" }}>Get a Windows ISO</h2>
         <p className="page-lede" style={{ marginBottom: 16 }}>
           An ISO is a single file containing the full Windows installer. You need one for a clean install, a repair
@@ -95,7 +95,7 @@ export default function ToolsPage() {
               <p className="muted t-caption" style={{ margin: "0 0 12px" }}>{s.text}</p>
               <div className="source__links">
                 <a className="link" href={s.url} target="_blank" rel="noopener noreferrer">
-                  Download page ›
+                  Download page<span className="visually-hidden"> for {s.title}</span> <span aria-hidden>›</span>
                 </a>
               </div>
             </section>
@@ -121,10 +121,10 @@ export default function ToolsPage() {
           </ol>
           <div className="source__links" style={{ marginTop: 12 }}>
             <a className="link" href="https://go.microsoft.com/fwlink/?linkid=2156295" target="_blank" rel="noopener noreferrer">
-              Media Creation Tool ›
+              Media Creation Tool <span aria-hidden>›</span>
             </a>
             <a className="link" href="https://rufus.ie" target="_blank" rel="noopener noreferrer">
-              Rufus ›
+              Rufus <span aria-hidden>›</span>
             </a>
           </div>
         </div>

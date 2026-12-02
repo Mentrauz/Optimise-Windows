@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import {
   Navigation20Regular,
   WeatherMoon20Regular,
@@ -49,6 +49,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [paneOpen, setPaneOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  const [narrow, setNarrow] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const paneRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 860px)");
+    const sync = () => setNarrow(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
   const { done, hydrated } = useAppState();
 
   useEffect(() => {
@@ -60,8 +71,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   // Narrow screens: the button opens the slide-over pane. Wider screens: it collapses the sidebar.
+  const expanded = narrow ? paneOpen : !collapsed;
+
   const togglePane = () => {
-    if (window.matchMedia("(max-width: 860px)").matches) {
+    if (narrow) {
       setPaneOpen((o) => !o);
       return;
     }
@@ -76,19 +89,36 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => setPaneOpen(false), [pathname]);
 
+  // Slide-over pane: move focus in on open; Escape closes it and returns focus to the toggle.
+  useEffect(() => {
+    if (!paneOpen) return;
+    paneRef.current?.querySelector<HTMLElement>("a")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setPaneOpen(false);
+      toggleRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [paneOpen]);
+
   const total = tweaks.length + featureChanges.length;
   const doneCount = [...tweaks, ...featureChanges].filter((t) => done.has(t.id)).length;
 
   return (
     <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <header className="titlebar">
         <div className="titlebar__brand">
           <button
+            ref={toggleRef}
             type="button"
             className="btn btn--subtle btn--icon pane-toggle"
-            aria-label={paneOpen || !collapsed ? "Collapse navigation" : "Expand navigation"}
-            aria-expanded={paneOpen || !collapsed}
-            title={collapsed ? "Show sidebar" : "Hide sidebar"}
+            aria-label={expanded ? "Hide navigation" : "Show navigation"}
+            aria-expanded={expanded}
+            title={expanded ? "Hide navigation" : "Show navigation"}
             onClick={togglePane}
           >
             <Navigation20Regular />
@@ -107,14 +137,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </header>
 
       <div className="shell" data-pane={paneOpen ? "open" : "closed"} data-collapsed={collapsed}>
-        <aside className="pane" aria-label="Categories">
+        {/* Narrow widths: off-screen when closed, so out of the tab order; when open it covers the page */}
+        <aside ref={paneRef} className="pane" aria-label="Categories" inert={narrow && !paneOpen}>
           <div className="pane__account">
             <span className="pane__ring" title={collapsed ? `${hydrated ? doneCount : 0} of ${total} tweaks done` : undefined}>
               <ProgressRing value={hydrated ? doneCount / total : 0} size={56} stroke={4} label={<span className="t-caption">{hydrated ? Math.round((doneCount / total) * 100) : 0}%</span>} />
             </span>
             <div className="pane__account-text" style={{ minWidth: 0 }}>
               <div className="t-body-strong">Your PC</div>
-              <div className="t-caption muted">
+              <div className="t-caption muted tnum">
                 {hydrated ? doneCount : 0} of {total} tweaks done
               </div>
             </div>
@@ -139,7 +170,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </nav>
         </aside>
         <div className="pane-backdrop" onClick={() => setPaneOpen(false)} aria-hidden />
-        <main className="content" id="main">
+        <main className="content" id="main" tabIndex={-1} inert={narrow && paneOpen}>
           {children}
         </main>
       </div>

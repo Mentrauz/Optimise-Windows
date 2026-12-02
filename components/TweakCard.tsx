@@ -6,15 +6,13 @@ import {
   CheckmarkCircle20Filled,
   Circle20Regular,
   Open16Regular,
-  Copy16Regular,
   Clock16Regular,
   ArrowUndo16Regular,
   Lightbulb16Regular,
-  Checkmark16Regular,
 } from "@fluentui/react-icons";
 import type { Tweak } from "@/lib/content";
 import { useAppState } from "./AppState";
-import { ImpactMeter, ToggleSwitch } from "./Controls";
+import { CopyButton, ImpactMeter, ToggleSwitch } from "./Controls";
 
 function PathTrail({ path }: { path: string[] }) {
   return (
@@ -26,28 +24,6 @@ function PathTrail({ path }: { path: string[] }) {
         </span>
       ))}
     </span>
-  );
-}
-
-function CopyButton({ text, label }: { text: string; label: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <button
-      type="button"
-      className="btn"
-      onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(text);
-          setCopied(true);
-          setTimeout(() => setCopied(false), 1600);
-        } catch {
-          /* clipboard blocked */
-        }
-      }}
-    >
-      {copied ? <Checkmark16Regular /> : <Copy16Regular />}
-      {copied ? "Copied" : label}
-    </button>
   );
 }
 
@@ -77,30 +53,17 @@ export function TweakCard({ tweak, defaultOpen = false }: { tweak: Omit<Tweak, "
 
   return (
     <div ref={ref} id={tweak.id} className={`expander${target ? " is-target" : ""}`} data-open={open}>
-      <div
-        className="expander__header"
-        role="button"
-        tabIndex={0}
-        aria-expanded={open}
-        aria-controls={bodyId}
-        onClick={() => setOpen((o) => !o)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setOpen((o) => !o);
-          }
-        }}
-      >
+      <div className="expander__header">
         <span className={`expander__lead${isDone ? " is-done" : ""}`} aria-hidden>
           {isDone ? <CheckmarkCircle20Filled fontSize={22} /> : <Circle20Regular fontSize={22} style={{ color: "var(--text-3)" }} />}
         </span>
-        <span style={{ minWidth: 0 }}>
+        <button type="button" className="expander__toggle" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen((o) => !o)}>
           <span className="expander__title">{tweak.title}</span>
           <span className="expander__summary">{tweak.summary}</span>
-        </span>
+        </button>
         <span className="expander__meta">
           <ImpactMeter impact={tweak.impact} />
-          <ToggleSwitch checked={isDone} onChange={() => toggleDone(tweak.id)} onLabel="Done" offLabel="To do" ariaLabel={`Mark "${tweak.title}" as done`} />
+          <ToggleSwitch checked={isDone} onChange={() => toggleDone(tweak.id)} label="Done" ariaLabel={`Done: ${tweak.title}`} />
         </span>
         <span className="expander__chevron" aria-hidden>
           <ChevronDown20Regular fontSize={16} />

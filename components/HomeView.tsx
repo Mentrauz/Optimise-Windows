@@ -50,7 +50,7 @@ export function HomeView() {
               Start with the essentials
               <ArrowRight16Regular />
             </Link>
-            <Link href="/avoid" className="btn btn--warn">
+            <Link href="/avoid" className="btn">
               What we won&rsquo;t ask you to do
             </Link>
           </div>
@@ -83,7 +83,12 @@ export function HomeView() {
           </div>
           <div style={{ padding: "0 4px 4px" }}>
             {recommended.length === 0 ? (
-              <div className="empty">You&rsquo;ve done every recommended tweak. Nice work.</div>
+              <div className="empty">
+                <p style={{ margin: "0 0 12px" }}>You&rsquo;ve done every recommended tweak. Nice work.</p>
+                <Link href="/features" className="btn">
+                  Browse optional feature changes
+                </Link>
+              </div>
             ) : (
               recommended.map((t) => {
                 const cat = categories.find((c) => c.id === t.category)!;
@@ -112,11 +117,11 @@ export function HomeView() {
             <ProgressRing value={hydrated ? pct : 0} size={88} stroke={6} label={<span className="t-subtitle">{hydrated ? Math.round(pct * 100) : 0}%</span>} />
             <div>
               <div className="t-subtitle">{relevantDone === relevant.length && hydrated ? "All tuned up" : "Your progress"}</div>
-              <div className="muted" style={{ marginTop: 2 }}>
+              <div className="muted tnum" style={{ marginTop: 2 }}>
                 {hydrated ? relevantDone : 0} of {relevant.length} tweaks done
                 {profile !== "all" ? ` for ${profile}` : ""}.
               </div>
-              <div className="t-caption faint" style={{ marginTop: 6 }}>
+              <div className="t-caption muted" style={{ marginTop: 6 }}>
                 About {minutesLeft} minutes left in total. Progress is saved in this browser only.
               </div>
               {hydrated && done.size > 0 && (
@@ -169,9 +174,9 @@ export function HomeView() {
               </span>
               <span className="tile__foot">
                 <span className="progress" aria-hidden>
-                  <span style={{ width: `${hydrated ? (d / ts.length) * 100 : 0}%` }} />
+                  <span style={{ scale: `${hydrated ? d / ts.length : 0} 1` }} />
                 </span>
-                <span className="t-caption faint" style={{ fontVariantNumeric: "tabular-nums" }}>
+                <span className="t-caption muted" style={{ fontVariantNumeric: "tabular-nums" }}>
                   {hydrated ? d : 0}/{ts.length}
                 </span>
               </span>
@@ -179,7 +184,7 @@ export function HomeView() {
           );
         })}
         <Link href="/features" className="tile">
-          <span className="tile__plate" style={{ background: "#0F7B8A" }}>
+          <span className="tile__plate" style={{ background: "var(--tint-features)" }}>
             <CategoryIcon icon="features" size={22} />
           </span>
           <span>
@@ -193,7 +198,7 @@ export function HomeView() {
           </span>
         </Link>
         <Link href="/programs" className="tile">
-          <span className="tile__plate" style={{ background: "#9D5D00" }}>
+          <span className="tile__plate" style={{ background: "var(--tint-programs)" }}>
             <CategoryIcon icon="programs" size={22} />
           </span>
           <span>
@@ -207,7 +212,7 @@ export function HomeView() {
           </span>
         </Link>
         <Link href="/protect" className="tile">
-          <span className="tile__plate" style={{ background: "#107C10" }}>
+          <span className="tile__plate" style={{ background: "var(--tint-protect)" }}>
             <CategoryIcon icon="protect" size={22} />
           </span>
           <span>
@@ -221,7 +226,7 @@ export function HomeView() {
           </span>
         </Link>
         <Link href="/tools" className="tile">
-          <span className="tile__plate" style={{ background: "#4f6bed" }}>
+          <span className="tile__plate" style={{ background: "var(--tint-tools)" }}>
             <CategoryIcon icon="tools" size={22} />
           </span>
           <span>
@@ -235,7 +240,7 @@ export function HomeView() {
           </span>
         </Link>
         <Link href="/avoid" className="tile">
-          <span className="tile__plate" style={{ background: "#c42b1c" }}>
+          <span className="tile__plate" style={{ background: "var(--tint-avoid)" }}>
             <CategoryIcon icon="avoid" size={22} />
           </span>
           <span>

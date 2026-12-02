@@ -1,18 +1,47 @@
 "use client";
 
+import { useState } from "react";
+import { Checkmark16Regular, Copy16Regular } from "@fluentui/react-icons";
 import type { Impact } from "@/lib/content";
+
+export function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        className="btn"
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(text);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1600);
+          } catch {
+            /* clipboard blocked */
+          }
+        }}
+      >
+        <span className="icon-swap" data-on={copied} aria-hidden>
+          <Copy16Regular />
+          <Checkmark16Regular />
+        </span>
+        {copied ? "Copied" : label}
+      </button>
+      <span role="status" className="visually-hidden">{copied ? "Copied to clipboard" : ""}</span>
+    </>
+  );
+}
 
 export function ToggleSwitch({
   checked,
   onChange,
-  onLabel = "On",
-  offLabel = "Off",
+  label,
   ariaLabel,
 }: {
   checked: boolean;
   onChange: (next: boolean) => void;
-  onLabel?: string;
-  offLabel?: string;
+  /** What happens when the switch is on, e.g. "Hide done". */
+  label: string;
   ariaLabel: string;
 }) {
   return (
@@ -29,7 +58,7 @@ export function ToggleSwitch({
       }}
       onKeyDown={(e) => e.stopPropagation()}
     >
-      <span className="switch__label t-body">{checked ? onLabel : offLabel}</span>
+      <span className="switch__label t-body">{label}</span>
       <span className="switch__track">
         <span className="switch__thumb" />
       </span>
@@ -68,6 +97,7 @@ export function ProgressRing({
   return (
     <span
       role="progressbar"
+      aria-label="Tweaks done"
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(v * 100)}

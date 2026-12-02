@@ -6,6 +6,20 @@ Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-s
 
 **Rule:** Always refer to this file before processing any request.
 
+## Skill routing
+
+When a request involves UI, always invoke the matching skill before writing or reviewing code:
+
+- Reviewing a screen, flow or whole interface → `better-interface`
+- Building UI from a Figma file or design image → `build-design`
+- Keyboard, focus, ARIA, forms, screen readers → `better-accessibility`
+- Colors, palettes, contrast, tokens → `better-colors`
+- Grouping, alignment, responsive layout, translated text → `better-layout`
+- Animation, transitions, drag → `better-motion`
+- Type scale, font rendering, wrapping → `better-typography`
+- Surfaces, radius, shadows, icon polish → `better-ui`
+- Labels, errors, empty states, UI copy → `better-writing`
+
 ## Git
 
 - Never autocommit. Do not run `git commit` unless the user explicitly asks for a commit in that request.

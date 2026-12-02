@@ -13,7 +13,7 @@ export default function ProtectPage() {
   return (
     <div className="page">
       <div className="page-header">
-        <span className="page-header__icon" style={{ background: "#107C10" }}>
+        <span className="page-header__icon" style={{ background: "var(--tint-protect)" }}>
           <CategoryIcon icon="protect" size={26} />
         </span>
         <div>
@@ -35,7 +35,7 @@ export default function ProtectPage() {
         {protectionTools.map((p) => (
           <article key={p.id} className="card tool" id={p.id}>
             <header className="tool__head">
-              <span className="tile__plate" style={{ background: "#107C10" }}>
+              <span className="tile__plate" style={{ background: "var(--tint-protect)" }}>
                 <CategoryIcon icon="protect" size={22} />
               </span>
               <div style={{ minWidth: 0 }}>
@@ -51,7 +51,7 @@ export default function ProtectPage() {
 
             <div className="tool__row expander__row--actions">
               <a className="btn btn--accent" href={p.source.url} target="_blank" rel="noopener noreferrer">
-                Official site
+                Official site<span className="visually-hidden"> for {p.name}</span>
               </a>
               <span className="t-caption muted">{p.source.label}</span>
             </div>

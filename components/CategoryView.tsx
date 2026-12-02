@@ -49,10 +49,10 @@ export function CategoryView({ id }: { id: CategoryId }) {
           onChange={setProfile}
         />
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <span className="t-caption muted">
+          <span className="t-caption muted tnum">
             {doneHere} of {all.length} done
           </span>
-          <ToggleSwitch checked={hideDone} onChange={setHideDone} onLabel="Hide done" offLabel="Hide done" ariaLabel="Hide tweaks marked as done" />
+          <ToggleSwitch checked={hideDone} onChange={setHideDone} label="Hide done" ariaLabel="Hide done tweaks" />
         </div>
       </div>
 
@@ -62,7 +62,21 @@ export function CategoryView({ id }: { id: CategoryId }) {
         ))}
         {visible.length === 0 && (
           <div className="card empty">
-            {hideDone && doneHere > 0 ? "Nice — you've done everything here." : "Nothing here for this profile."}
+            {hideDone && doneHere > 0 ? (
+              <>
+                <p style={{ margin: "0 0 12px" }}>Nice, you&rsquo;ve done everything here. Done tweaks are hidden.</p>
+                <button type="button" className="btn" onClick={() => setHideDone(false)}>
+                  Show done tweaks
+                </button>
+              </>
+            ) : (
+              <>
+                <p style={{ margin: "0 0 12px" }}>No tweaks in this category apply to the selected profile.</p>
+                <button type="button" className="btn" onClick={() => setProfile("all")}>
+                  Show all tweaks
+                </button>
+              </>
+            )}
           </div>
         )}
       </div>

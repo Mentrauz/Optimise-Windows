@@ -41,8 +41,14 @@ function write(key: string, value: string) {
 
 function applyTheme(t: ThemeMode) {
   const el = document.documentElement;
+  // Switch every color at once: suspend transitions for the frame the theme changes.
+  const pause = document.createElement("style");
+  pause.textContent = "*,*::before,*::after{transition:none!important}";
+  document.head.appendChild(pause);
   if (t === "system") el.removeAttribute("data-theme");
   else el.setAttribute("data-theme", t);
+  void getComputedStyle(el).color; // force a style flush before re-enabling transitions
+  requestAnimationFrame(() => pause.remove());
 }
 
 export function AppStateProvider({ children }: { children: React.ReactNode }) {

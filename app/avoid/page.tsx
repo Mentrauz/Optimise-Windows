@@ -13,7 +13,7 @@ export default function AvoidPage() {
   return (
     <div className="page">
       <div className="page-header">
-        <span className="page-header__icon" style={{ background: "#c42b1c" }}>
+        <span className="page-header__icon" style={{ background: "var(--tint-avoid)" }}>
           <CategoryIcon icon="avoid" size={26} />
         </span>
         <div>

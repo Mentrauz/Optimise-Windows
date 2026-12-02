@@ -82,15 +82,17 @@ export function SearchBox() {
           }
         }}
       />
-      {!q && <span className="searchbox__kbd" aria-hidden>Ctrl K</span>}
+      {!q && <span className="searchbox__kbd" aria-hidden>Ctrl+K</span>}
       <span className="searchbox__icon" aria-hidden>
         <Search20Regular fontSize={16} />
       </span>
 
-      {open && q.trim() && (
-        <div className="flyout" id="search-results" role="listbox" aria-label="Search results">
+      {q.trim() && (
+        <div className="flyout" data-open={open} id="search-results" role={results.length ? "listbox" : "status"} aria-label="Search results">
           {results.length === 0 ? (
-            <div className="flyout__empty">No results for &ldquo;{q.trim()}&rdquo;</div>
+            <div className="flyout__empty">
+              No settings match &ldquo;{q.trim()}&rdquo;. Try a shorter word, like &ldquo;startup&rdquo; or &ldquo;privacy&rdquo;.
+            </div>
           ) : (
             results.map((t, i) => {
               return (
@@ -110,7 +112,7 @@ export function SearchBox() {
                     <CategoryIcon icon={t.icon} size={18} />
                   </span>
                   <span style={{ minWidth: 0 }}>
-                    <span style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{t.title}</span>
+                    <span style={{ display: "block" }}>{t.title}</span>
                     <span className="t-caption muted">{t.groupName}</span>
                   </span>
                 </div>

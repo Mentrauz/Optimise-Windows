@@ -14,7 +14,7 @@ export default function FeaturesPage() {
   return (
     <div className="page">
       <div className="page-header">
-        <span className="page-header__icon" style={{ background: "#0F7B8A" }}>
+        <span className="page-header__icon" style={{ background: "var(--tint-features)" }}>
           <CategoryIcon icon="features" size={26} />
         </span>
         <div>
@@ -58,7 +58,7 @@ export default function FeaturesPage() {
       })}
 
       <div style={{ marginTop: 24, display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <Link href="/performance" className="btn btn--accent">See what actually helps</Link>
+        <Link href="/performance" className="btn btn--accent">Browse performance tweaks</Link>
         <Link href="/" className="btn">Back to Home</Link>
       </div>
       <Footer />

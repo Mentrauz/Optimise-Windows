@@ -1,38 +1,14 @@
 "use client";
 
-import { useState } from "react";
 import {
   CheckmarkCircle16Filled,
   DismissCircle16Filled,
   Open16Regular,
-  Copy16Regular,
-  Checkmark16Regular,
   ArrowUndo16Regular,
 } from "@fluentui/react-icons";
 import type { Tool } from "@/lib/content";
 import { CategoryIcon } from "./Icons";
-
-function CopyCommand({ value }: { value: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <button
-      type="button"
-      className="btn"
-      onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(value);
-          setCopied(true);
-          setTimeout(() => setCopied(false), 1600);
-        } catch {
-          /* clipboard blocked */
-        }
-      }}
-    >
-      {copied ? <Checkmark16Regular /> : <Copy16Regular />}
-      {copied ? "Copied" : "Copy"}
-    </button>
-  );
-}
+import { CopyButton } from "./Controls";
 
 export function ToolCard({ tool, tint }: { tool: Tool; tint: string }) {
   return (
@@ -58,14 +34,14 @@ export function ToolCard({ tool, tint }: { tool: Tool; tint: string }) {
       <div className="tool__row expander__row--actions">
         <a className="btn btn--accent" href={tool.source.url} target="_blank" rel="noopener noreferrer">
           <Open16Regular />
-          Official source
+          Official source<span className="visually-hidden"> for {tool.name}</span>
         </a>
         <span className="t-caption muted">{tool.source.label}</span>
         {tool.launch && (
           <span className="tool__launch">
             <span className="t-caption muted">{tool.launch.label}</span>
             <code className="code-pill">{tool.launch.value}</code>
-            <CopyCommand value={tool.launch.value} />
+            <CopyButton text={tool.launch.value} />
           </span>
         )}
       </div>
@@ -122,7 +98,7 @@ export function ToolCard({ tool, tint }: { tool: Tool; tint: string }) {
                 <span className="muted t-caption">{f.note}</span>
                 <span className="featureids__cmd">
                   <code className="code-pill">{f.command}</code>
-                  <CopyCommand value={f.command} />
+                  <CopyButton text={f.command} />
                 </span>
               </li>
             ))}
